@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <title>idk haha, sana di ma reject haha</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+  <!-- Background Music -->
+  <audio id="bgMusic" loop preload="auto">
+    <source src="idk.mp3" type="audio/mpeg">
+    Your browser does not support audio.
+  </audio>
+
+  <!-- INTRO PAGE -->
+  <div class="page active" id="intro">
+    <div class="card">
+      <h1>HAI SEATMATE</h1>
+      <p>
+        medj cringe, haha.. alam ko you're too lazy to read this
+      </p>
+      <button onclick="enterSite()">Enter ♡</button>
+    </div>
+  </div>
+
+  <!-- CONFESSION PAGE -->
+  <div class="page" id="confession">
+    <div class="card">
+      <h1>uhmm</h1>
+      <p>
+        Haii seatmate, DONT EVER EVER SHARE THIS OR SPREAD THIS EVEN SA CLOSE CLOSE FRIENDS MO, OR PAMILYA MO (chares) 
+         Just keep this to urself nalang. Merry Christmas!! and I just want to let u know that thank u for being a wonderful seatmate to me
+        especially sa mga ginagawa natin sa math and p6 (sory kung may nakalimutan pa, tao lamang) and sorry kung may mga mistakes ako sayo noh
+        huhu especially sa chat kay sabad kaayo ko, pero what im trying to say is since start palang
+        ng second quarter and nalaman ko na ikaw seatmate ko, medj na disappoint ako kasi I think na malabo na maging
+        close tayo... (hindi naman tayo close huhu) like hindi ko talaga alam paano mag first move sayo and na shock ako kasi ikaw una nag hi, so
+        medjo gaan-gaan na sya sa feeling...and after a few days or weeks, naga usap na tayo, and sorry ha kasi medj na
+        weirdohan talaga ako sayo kasi bigla kalang mag 67 or mag shake wtf etc. and ang hina pa talaga ng boses mo
+        ARGHHHH, naga start nadin tayo nila tam and vince usap, then naga start nadin sila razel, myiesh, and mark punta
+        doon. Doon nag start yung nagkaroon ako ng feelings sayo, like its super weird na nagkaroon ako ng feeling sa isang person which is very rare
+        to me and first time ko pa talaga mag confess sa isang tao haha. I know naman that you're not into love rn and may type ka or
+        standards na hinahanap sa isang girl (tao lamang), pero hindi ko talaga maiwasin bes like wtf, ginatry ko gina
+        wala pero hindi talaga kaya (yung feelings ko ha), and matakot ako mag sabi sayo kasi baka di na tayo mag-usap, actually di naman tayo naga usap.
+        Idk if ma notice mo na i have a crush on you(basta ganon, medj cringe, kahilakon ko). Naga assume talaga ako kasi you're different when you're talking sa other girl cm natin, like you are very open
+         .... I'm telling u this kasi I've
+        been keeping this since like ilang months na and mahiya ako putangina... and para gumaan nadin pakiramdam ko, para masabi ko na lahat ng gusto kong sabihin sayo,
+        gusto ko sana sabihin sayo toh nag decorate tayo sa room pero mahiya ako and nasaan ka, like i dont know out of many boys sa campus natin sayo talaga ako nagka feelings, like gi gayuma mo ba ako or shit. Idk if ako yung unang tao nagbigay sayo nito noh pero wag ka ma cringe..
+        I'm trying my best talaga i-send toh sayo. Pero thank u sa lahat kahit maliit na time lang tayo naging seatmate,
+        the memories that we made especially with the gang(tam, vince, myiesh, razel, mark) kay so unexpected and may
+        one song ka that you shared kay diba nag ask ako ng music taste mo that really nagtatak sa isip ko like every
+        time marinig ko especially sa TikTok kay always kita ma remember(tangina mo kasi ih) like you were supposed to
+        be just a little crush pero nag impact ka talaga sakin ng malaki kasi everytime na mag chat ako sayo and di ka
+        mag reply I feel like hindi ako mapakali and like makita kita na mag talk sa other classmates natin especially girls cm natin, I
+        feel really jealous (na para bang may label tayo noh, medj cring), and hindi ko alam if unexpected ba toh or
+        what na maka receive ka ng ganito..pero don't hesitate to ask questions ha kung like basta ganon. SEE U NEXT
+        SCHOOL YEAR! sana di akward noh. like i hope you will read this, and make a comment(jk lnggg, pero u can)...
+      </p>
+      <button>.</button>
+    </div>
+  </div>
+
+  <script>
+    const intro = document.getElementById("intro");
+    const confession = document.getElementById("confession");
+    const music = document.getElementById("bgMusic");
+    const hearts = document.getElementById("hearts");
+
+    let heartInterval;
+
+    // Start floating hearts on intro page only
+    function startHearts() {
+      heartInterval = setInterval(() => {
+        const heart = document.createElement("span");
+        heart.innerHTML = "♡";
+        heart.style.left = Math.random() * 100 + "vw";
+        heart.style.animationDuration = Math.random() * 3 + 4 + "s";
+        hearts.appendChild(heart);
+
+        setTimeout(() => {
+          heart.remove();
+        }, 7000);
+      }, 400);
+    }
+
+    // Stop hearts when entering second page
+    function stopHearts() {
+      clearInterval(heartInterval);
+      hearts.innerHTML = "";
+    }
+
+    startHearts();
+
+    function enterSite() {
+      intro.classList.remove("active");
+      confession.classList.add("active");
+
+      // Play music safely
+      music.volume = 0.8;
+      music.muted = false;
+      music.play().catch(err => console.log("Audio error:", err));
+
+      stopHearts();
+    }
+  </script>
+
+</body>
+
+</html>

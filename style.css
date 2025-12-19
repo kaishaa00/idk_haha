@@ -1,0 +1,112 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Poppins', 'Segoe UI', sans-serif;
+}
+
+body {
+  height: 100vh;
+  background: linear-gradient(135deg, #ffd6e8, #fff0f6);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+}
+
+.page {
+  width: 100%;
+  height: 100%;
+  display: none;
+  justify-content: center;
+  align-items: center;
+}
+
+.page.active {
+  display: flex;
+}
+
+.card {
+  background: rgba(255, 255, 255, 0.85);
+  padding: 30px;
+  border-radius: 30px;
+  text-align: center;
+  max-width: 420px;
+  max-height: 70vh;       /* Scrollable if content too long */
+  overflow-y: auto;
+  box-shadow: 0 20px 40px rgba(255, 105, 180, 0.25);
+  animation: fadeIn 1s ease;
+}
+
+/* Scrollbar style */
+.card::-webkit-scrollbar {
+  width: 6px;
+}
+.card::-webkit-scrollbar-thumb {
+  background-color: #ff6fa5;
+  border-radius: 3px;
+}
+.card::-webkit-scrollbar-track {
+  background: rgba(255, 255, 255, 0.3);
+}
+
+h1 {
+  font-size: 2.4rem;
+  color: #ff6fa5;
+  margin-bottom: 15px;
+}
+
+p {
+  font-size: 1.1rem;
+  color: #ff8fb3;
+  margin-bottom: 18px;
+  line-height: 1.6;
+}
+
+button {
+  margin-top: 10px;
+  padding: 12px 34px;
+  font-size: 1rem;
+  border: none;
+  border-radius: 30px;
+  background: #ff8fb3;
+  color: white;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+button:hover {
+  transform: scale(1.08);
+  background: #ff6fa5;
+}
+
+/* Hearts (intro only) */
+.hearts span {
+  position: absolute;
+  bottom: -20px;
+  font-size: 20px;
+  color: #ff9ec6;
+  animation: floatUp linear infinite;
+}
+
+@keyframes floatUp {
+  from {
+    transform: translateY(0);
+    opacity: 1;
+  }
+  to {
+    transform: translateY(-110vh);
+    opacity: 0;
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: scale(0.9);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
